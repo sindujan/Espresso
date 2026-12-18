@@ -6,16 +6,16 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
+### Added
+- The developer's contact email in the About panel, Settings, the panel's **⋯** menu (**Contact the Developer**) and the README.
+
 ### Removed
 - The optional keypress feature and the permission it needed. It also raised the display brightness each time it ran. Espresso now only keeps your Mac awake and unlocked, and asks for no permissions.
 
 ### Changed
-- `scripts/install.sh` now unregisters the build copy, so Login Items and the privacy list point at the installed app.
-
-## [1.0.1] - 2026-12-18
-
-### Added
-- The developer's contact email in the About panel, Settings, the panel's **⋯** menu (**Contact the Developer**) and the README.
+- `scripts/install.sh` now unregisters the build copy, so Login Items point at the installed app.
 
 ## [1.0.0] - 2026-12-18
 
@@ -31,6 +31,6 @@ First public release.
 - Privacy policy and install guide.
 - Universal app (Apple silicon and Intel) for macOS 14 and later.
 
-[unreleased]: https://github.com/sindujan/Espresso/compare/v1.0.1...HEAD
-[1.0.1]: https://github.com/sindujan/Espresso/compare/v1.0.0...v1.0.1
+[unreleased]: https://github.com/sindujan/Espresso/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/sindujan/Espresso/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/sindujan/Espresso/releases/tag/v1.0.0
