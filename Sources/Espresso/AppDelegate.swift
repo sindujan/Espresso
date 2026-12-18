@@ -33,12 +33,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .receive(on: RunLoop.main)
             .sink { [weak self] _ in self?.refreshStatusItem() }
             .store(in: &subscriptions)
-        // Keypress settings take effect immediately.
-        prefs.$simulateKeypress.combineLatest(prefs.$keypressIntervalSeconds)
-            .dropFirst()
-            .receive(on: RunLoop.main)
-            .sink { [weak self] _ in self?.controller.restartKeypressTimer() }
-            .store(in: &subscriptions)
 
         let clock = Timer(timeInterval: 15, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.refreshStatusItem() }

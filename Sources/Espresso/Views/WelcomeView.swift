@@ -4,7 +4,6 @@ import SwiftUI
 /// First-run screen, in the style of Spruce's hero screens.
 struct WelcomeView: View {
     let onFinish: () -> Void
-    @ObservedObject private var prefs = Preferences.shared
     @ObservedObject private var system = SystemState.shared
 
     var body: some View {
@@ -18,7 +17,7 @@ struct WelcomeView: View {
 
             VStack(spacing: 8) {
                 Text("Welcome to Espresso").font(.system(size: 32, weight: .bold))
-                Text("Your Mac stays awake, unlocked and available while Espresso is on.")
+                Text("Your Mac stays awake and unlocked while Espresso is on.")
                     .font(.title3).foregroundStyle(.secondary).multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: 480)
@@ -30,8 +29,8 @@ struct WelcomeView: View {
                                text: "VPN connections, downloads and background jobs keep running.")
                     FeatureRow(symbol: "lock.open.fill", title: "No screen lock",
                                text: "The screen saver and lock screen stay away until you turn Espresso off.")
-                    FeatureRow(symbol: "person.crop.circle.badge.checkmark", title: "Stay Available in Citrix and Teams",
-                               text: "Optional: an invisible keypress keeps remote sessions from marking you Away.")
+                    FeatureRow(symbol: "timer", title: "Timers and battery guard",
+                               text: "Keep awake for 15 minutes to 12 hours, and turn off when the battery runs low.")
                 }
             }
 
@@ -39,16 +38,6 @@ struct WelcomeView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Toggle(isOn: Binding(get: { system.openAtLogin }, set: { system.setOpenAtLogin($0) })) {
                         Text("Open Espresso at login").frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    Toggle(isOn: $prefs.simulateKeypress) {
-                        Text("Simulate a keypress for Citrix and Teams").frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                        .onChange(of: prefs.simulateKeypress) { _, on in
-                            if on && !system.hasAccessibility { system.requestAccessibility() }
-                        }
-                    if prefs.simulateKeypress && !system.hasAccessibility {
-                        Text("macOS will ask you to allow Espresso under Privacy & Security › \(Keypress.permissionName()).")
-                            .font(.caption).foregroundStyle(.secondary)
                     }
                 }
                 .toggleStyle(.switch)

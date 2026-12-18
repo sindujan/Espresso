@@ -33,7 +33,7 @@ enum AppInfo {
         Developed by \(developer), \(company).
         Free and open-source software under the \(license).
 
-        Espresso keeps your Mac awake, unlocked and available while it's on. It works entirely on your Mac. It collects no personal data, has no analytics and sends nothing over the internet.
+        Espresso keeps your Mac awake and unlocked while it's on. It works entirely on your Mac. It collects no personal data, has no analytics and sends nothing over the internet.
 
         Provided "as is", without warranty.
         """

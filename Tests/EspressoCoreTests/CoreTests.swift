@@ -48,33 +48,6 @@ import Testing
     }
 }
 
-@Suite struct PermissionNameTests {
-    @Test func namesThePermissionAsSystemSettingsDoes() {
-        #expect(Keypress.permissionName(macOSMajorVersion: 14) == "Accessibility")
-        #expect(Keypress.permissionName(macOSMajorVersion: 26) == "Accessibility")
-        #expect(Keypress.permissionName(macOSMajorVersion: 27) == "Device Control and Data Access")
-    }
-}
-
-@Suite struct RemoteClientTests {
-    @Test(arguments: [
-        "com.citrix.receiver.icaviewer.mac", "com.citrix.ReceiverHelper", "com.microsoft.rdc.macos",
-        "com.microsoft.windowsapp", "com.vmware.horizon", "com.omnissa.horizon.client.mac",
-    ])
-    func recognisesRemoteClients(id: String) {
-        #expect(RemoteClients.isRemoteClient(bundleID: id))
-    }
-
-    @Test(arguments: ["com.microsoft.teams2", "com.apple.Safari", "com.example.wordcraft", "org.citrixfans.app", ""])
-    func ignoresOtherApps(id: String) {
-        #expect(!RemoteClients.isRemoteClient(bundleID: id))
-    }
-
-    @Test func ignoresMissingBundleID() {
-        #expect(!RemoteClients.isRemoteClient(bundleID: nil))
-    }
-}
-
 @Suite(.serialized) struct PowerAssertionTests {
     @Test func holdsAndReleasesTheSleepAssertions() throws {
         let power = PowerAssertions(activityName: "EspressoCoreTests")

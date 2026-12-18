@@ -11,7 +11,7 @@ let package = Package(
     targets: [
         .target(
             name: "EspressoCore",
-            linkerSettings: [.linkedFramework("IOKit"), .linkedFramework("ApplicationServices")]
+            linkerSettings: [.linkedFramework("IOKit")]
         ),
         .executableTarget(name: "Espresso", dependencies: ["EspressoCore"]),
         .testTarget(name: "EspressoCoreTests", dependencies: ["EspressoCore"]),

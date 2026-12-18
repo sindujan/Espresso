@@ -1,5 +1,5 @@
 -- Uninstall Espresso: quits the app, removes its login item, the app itself,
--- its settings and its Accessibility permission.
+-- and its settings.
 
 property bundleID : "com.studiosinx.Espresso"
 
@@ -14,7 +14,7 @@ on run
 	if installed is {} then
 		display dialog "Espresso isn't installed in Applications, so there's nothing to remove." & return & return & "Do you want to clear its saved settings and permissions anyway?" buttons {"Cancel", "Clear Settings"} default button "Clear Settings" cancel button "Cancel" with title "Uninstall Espresso" with icon iconFile
 	else
-		display dialog "Uninstall Espresso?" & return & return & "This quits Espresso and removes the app, its login item, its settings and its permission to send keystrokes. Your Mac will go back to sleeping and locking normally." buttons {"Cancel", "Uninstall"} default button "Uninstall" cancel button "Cancel" with title "Uninstall Espresso" with icon iconFile
+		display dialog "Uninstall Espresso?" & return & return & "This quits Espresso and removes the app, its login item, and its settings. Your Mac will go back to sleeping and locking normally." buttons {"Cancel", "Uninstall"} default button "Uninstall" cancel button "Cancel" with title "Uninstall Espresso" with icon iconFile
 	end if
 
 	-- 1. Quit Espresso (this also releases its keep-awake assertions).
@@ -47,14 +47,11 @@ on run
 		end try
 	end repeat
 
-	-- 4. Settings and Accessibility permission.
+	-- 4. Settings.
 	try
 		do shell script "defaults delete " & bundleID & " 2>/dev/null || true"
 		do shell script "rm -f ~/Library/Preferences/" & bundleID & ".plist"
 		do shell script "rm -rf ~/Library/Caches/" & bundleID & " ~/Library/HTTPStorages/" & bundleID
-	end try
-	try
-		do shell script "tccutil reset Accessibility " & bundleID
 	end try
 
 	if failed is {} then

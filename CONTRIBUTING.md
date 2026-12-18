@@ -4,10 +4,6 @@ Thanks for helping. Espresso is a free, open-source keep-awake app for the Mac, 
 
 ## Ground rules
 
-- **Keystrokes stay minimal.** Espresso can send keystrokes, so any change near `Keypress` needs a test and must keep these rules:
-  - the only key ever sent is F15;
-  - it's sent only while Espresso is on **and** the user has turned on Stay Available;
-  - Espresso never reads, logs or records keyboard input.
 - **Nothing is left behind.** Turning Espresso off or quitting must release every power assertion. `PowerAssertionTests` checks this against macOS itself.
 - **Privacy.** No network code, analytics, telemetry or tracking. See [PRIVACY.md](PRIVACY.md).
 - Be kind. This project follows the [Code of Conduct](CODE_OF_CONDUCT.md).

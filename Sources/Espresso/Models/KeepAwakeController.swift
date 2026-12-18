@@ -2,7 +2,7 @@ import AppKit
 import Combine
 import EspressoCore
 
-/// Turns Espresso on and off: holds the power assertions, runs the timers and sends the optional keypress.
+/// Turns Espresso on and off: holds the power assertions and runs the timers.
 @MainActor
 final class KeepAwakeController: ObservableObject {
     static let shared = KeepAwakeController()
@@ -16,7 +16,6 @@ final class KeepAwakeController: ObservableObject {
     private let power = PowerAssertions()
     private var heartbeat: Timer?
     private var endTimer: Timer?
-    private var keyTimer: Timer?
     private let prefs = Preferences.shared
 
     private init() {}
@@ -57,7 +56,6 @@ final class KeepAwakeController: ObservableObject {
             endDate = nil
         }
 
-        restartKeypressTimer()
         checkBattery()
     }
 
@@ -101,33 +99,12 @@ final class KeepAwakeController: ObservableObject {
         }
     }
 
-    // MARK: - Keypress for Citrix / remote sessions
-
-    func restartKeypressTimer() {
-        keyTimer?.invalidate()
-        keyTimer = nil
-        guard isActive, prefs.simulateKeypress else { return }
-        sendKeypress()
-        keyTimer = repeatingTimer(every: TimeInterval(max(15, prefs.keypressIntervalSeconds))) { [weak self] in
-            self?.sendKeypress()
-        }
-    }
-
-    private func sendKeypress() {
-        let front = NSWorkspace.shared.frontmostApplication?.processIdentifier
-        let remotePIDs = NSWorkspace.shared.runningApplications
-            .filter { RemoteClients.isRemoteClient(bundleID: $0.bundleIdentifier) && $0.processIdentifier != front }
-            .map(\.processIdentifier)
-        Keypress.sendF15(alsoTo: remotePIDs)
-    }
-
     // MARK: - Helpers
 
     private func stopTimers() {
-        [heartbeat, endTimer, keyTimer].forEach { $0?.invalidate() }
+        [heartbeat, endTimer].forEach { $0?.invalidate() }
         heartbeat = nil
         endTimer = nil
-        keyTimer = nil
     }
 
     private func repeatingTimer(every interval: TimeInterval, _ block: @escaping @MainActor () -> Void) -> Timer {

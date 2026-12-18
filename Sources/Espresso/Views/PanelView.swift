@@ -1,14 +1,10 @@
-import Combine
 import EspressoCore
 import SwiftUI
 
 /// The panel that opens from the menu bar cup (right-click, or any click if set in Settings).
 struct PanelView: View {
     @ObservedObject private var controller = KeepAwakeController.shared
-    @ObservedObject private var prefs = Preferences.shared
-    @ObservedObject private var system = SystemState.shared
     let close: () -> Void
-    private let poll = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
         VStack(spacing: 14) {
@@ -39,33 +35,6 @@ struct PanelView: View {
                 }
             }
 
-            Card(padding: 12) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Toggle(isOn: $prefs.simulateKeypress) {
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text("Stay Available")
-                            Text("Citrix, Remote Desktop and Teams").font(.caption).foregroundStyle(.secondary)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    .toggleStyle(.switch)
-                    .tint(Palette.accent)
-                    .onChange(of: prefs.simulateKeypress) { _, on in
-                        if on && !system.hasAccessibility { system.requestAccessibility() }
-                    }
-                    if prefs.simulateKeypress && !system.hasAccessibility {
-                        Button {
-                            system.requestAccessibility()
-                        } label: {
-                            Label("Allow \(Keypress.permissionName()) Access…", systemImage: "exclamationmark.triangle.fill")
-                                .font(.caption)
-                        }
-                        .buttonStyle(.link)
-                        .foregroundStyle(.orange)
-                    }
-                }
-            }
-
             HStack {
                 Button { close(); WindowManager.shared.showSettings() } label: { Label("Settings", systemImage: "gearshape") }
                 Spacer()
@@ -78,7 +47,6 @@ struct PanelView: View {
         .frame(width: 300)
         .background(EspressoBackground(glowSize: 320))
         .environment(\.colorScheme, .dark)
-        .onReceive(poll) { _ in system.refreshAccessibility() }
     }
 
     private var header: some View {
