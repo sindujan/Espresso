@@ -27,6 +27,12 @@ public enum Keypress {
     /// macOS only delivers synthetic key events from apps the user has allowed under Accessibility.
     public static var hasAccessibilityAccess: Bool { AXIsProcessTrusted() }
 
+    /// What System Settings calls this permission: "Accessibility" until macOS 26,
+    /// "Device Control and Data Access" from macOS 27.
+    public static func permissionName(macOSMajorVersion: Int = ProcessInfo.processInfo.operatingSystemVersion.majorVersion) -> String {
+        macOSMajorVersion >= 27 ? "Device Control and Data Access" : "Accessibility"
+    }
+
     /// Shows macOS's prompt that leads to Privacy & Security › Accessibility.
     public static func requestAccessibilityAccess() {
         _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)

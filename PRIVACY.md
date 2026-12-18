@@ -25,7 +25,7 @@ It contains no personal data. You can delete it at any time; Espresso then start
 
 ## Permissions
 
-- **Accessibility** (optional, granted by you in System Settings → Privacy & Security → Accessibility) is needed only for Stay Available, because macOS lets only trusted apps send keystrokes. You can turn it off at any time.
+- **Accessibility**, called **Device Control and Data Access** on macOS 27 and later (optional, granted by you in System Settings → Privacy & Security) is needed only for Stay Available, because macOS lets only trusted apps send keystrokes. You can turn it off at any time.
 - **Login Items** (optional): if you choose to open Espresso at login, it registers itself with macOS. You can remove it in System Settings → General → Login Items.
 
 ## Network

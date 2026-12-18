@@ -66,8 +66,8 @@ A cup appears in the menu bar and a welcome window opens. Espresso turns on as s
 
 ## 5. Permissions (optional)
 
-- **Accessibility** is needed only for **Stay Available** (the invisible keypress for Citrix and Teams). macOS only lets apps it trusts send keystrokes.
-  - **To grant it:** turn on Stay Available, then in **System Settings → Privacy & Security → Accessibility**, switch on **Espresso**.
+- **Accessibility** (called **Device Control and Data Access** on macOS 27 and later) is needed only for **Stay Available** (the invisible keypress for Citrix and Teams). macOS only lets apps it trusts send keystrokes.
+  - **To grant it:** turn on Stay Available and click **Open System Settings** when macOS asks. In **Privacy & Security → Accessibility** (or **Device Control and Data Access** on macOS 27), switch on **Espresso**. If it isn't listed, click **+**, choose **Applications → Espresso**, then switch it on.
   - **To take it back:** switch it off in the same place. Espresso then stops sending the keypress; everything else keeps working.
 - **Login Items:** if you choose **Open Espresso at login**, macOS may ask you to approve it in **System Settings → General → Login Items**.
 
@@ -78,7 +78,7 @@ Some Citrix setups only count input while the Citrix window is in front. If Team
 1. Download the new DMG from the [Releases page](https://github.com/sindujan/Espresso/releases). In Espresso, the panel's **⋯** menu → **Check for New Versions** takes you there.
 2. Drag it to Applications and choose **Replace**. Your settings are kept.
 
-Until Espresso is notarized, macOS may ask you to allow it again after an update, and you may need to switch Accessibility off and on again for Espresso.
+Until Espresso is notarized, macOS may ask you to allow it again after an update, and you may need to switch Espresso off and on again in Accessibility (Device Control and Data Access on macOS 27).
 
 ## Uninstalling
 
@@ -87,7 +87,7 @@ Until Espresso is notarized, macOS may ask you to allow it again after an update
 **By hand:**
 1. Quit Espresso: right-click the cup in the menu bar and choose **Quit**.
 2. Drag **Espresso** from Applications to the Trash.
-3. Optionally, remove it from **System Settings → General → Login Items** and **Privacy & Security → Accessibility**, and delete its settings file: `~/Library/Preferences/com.studiosinx.Espresso.plist`.
+3. Optionally, remove it from **System Settings → General → Login Items** and **Privacy & Security → Accessibility** (or **Device Control and Data Access**), and delete its settings file: `~/Library/Preferences/com.studiosinx.Espresso.plist`.
 
 ## Problems?
 

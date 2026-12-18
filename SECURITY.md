@@ -1,6 +1,6 @@
 # Security Policy
 
-Espresso can send keystrokes (with your Accessibility permission) and keeps your screen from locking, so security bugs matter. A security bug is one that could make the app:
+Espresso can send keystrokes (with your Accessibility, or Device Control and Data Access, permission) and keeps your screen from locking, so security bugs matter. A security bug is one that could make the app:
 - send any key other than F15, or send it while Espresso or Stay Available is off;
 - read, log or record keyboard input;
 - keep the Mac awake or unlocked after you turn Espresso off or quit it;

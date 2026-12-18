@@ -77,8 +77,8 @@ struct SettingsView: View {
                             .foregroundStyle(system.hasAccessibility ? .green : .orange)
                             .font(.title3)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(system.hasAccessibility ? "Accessibility access is on" : "Accessibility access is needed")
-                            Text("macOS needs it before an app can send keystrokes.")
+                            Text(system.hasAccessibility ? "\(Keypress.permissionName()) access is on" : "\(Keypress.permissionName()) access is needed")
+                            Text("In System Settings › Privacy & Security. macOS needs it before an app can send keystrokes.")
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()

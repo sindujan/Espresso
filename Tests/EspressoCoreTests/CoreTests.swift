@@ -48,6 +48,14 @@ import Testing
     }
 }
 
+@Suite struct PermissionNameTests {
+    @Test func namesThePermissionAsSystemSettingsDoes() {
+        #expect(Keypress.permissionName(macOSMajorVersion: 14) == "Accessibility")
+        #expect(Keypress.permissionName(macOSMajorVersion: 26) == "Accessibility")
+        #expect(Keypress.permissionName(macOSMajorVersion: 27) == "Device Control and Data Access")
+    }
+}
+
 @Suite struct RemoteClientTests {
     @Test(arguments: [
         "com.citrix.receiver.icaviewer.mac", "com.citrix.ReceiverHelper", "com.microsoft.rdc.macos",

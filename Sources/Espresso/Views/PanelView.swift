@@ -57,7 +57,7 @@ struct PanelView: View {
                         Button {
                             system.requestAccessibility()
                         } label: {
-                            Label("Allow Accessibility Access…", systemImage: "exclamationmark.triangle.fill")
+                            Label("Allow \(Keypress.permissionName()) Access…", systemImage: "exclamationmark.triangle.fill")
                                 .font(.caption)
                         }
                         .buttonStyle(.link)

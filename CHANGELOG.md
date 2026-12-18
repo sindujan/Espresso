@@ -6,6 +6,10 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Changed
+- On macOS 27, Espresso calls the keystroke permission by its new name, **Device Control and Data Access**, and the docs explain how to add Espresso with **+** if it isn't listed.
+- `scripts/install.sh` now unregisters the build copy, so Login Items and the privacy list point at the installed app.
+
 ## [1.0.1] - 2026-12-18
 
 ### Added

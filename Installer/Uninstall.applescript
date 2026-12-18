@@ -14,7 +14,7 @@ on run
 	if installed is {} then
 		display dialog "Espresso isn't installed in Applications, so there's nothing to remove." & return & return & "Do you want to clear its saved settings and permissions anyway?" buttons {"Cancel", "Clear Settings"} default button "Clear Settings" cancel button "Cancel" with title "Uninstall Espresso" with icon iconFile
 	else
-		display dialog "Uninstall Espresso?" & return & return & "This quits Espresso and removes the app, its login item, its settings and its Accessibility permission. Your Mac will go back to sleeping and locking normally." buttons {"Cancel", "Uninstall"} default button "Uninstall" cancel button "Cancel" with title "Uninstall Espresso" with icon iconFile
+		display dialog "Uninstall Espresso?" & return & return & "This quits Espresso and removes the app, its login item, its settings and its permission to send keystrokes. Your Mac will go back to sleeping and locking normally." buttons {"Cancel", "Uninstall"} default button "Uninstall" cancel button "Cancel" with title "Uninstall Espresso" with icon iconFile
 	end if
 
 	-- 1. Quit Espresso (this also releases its keep-awake assertions).

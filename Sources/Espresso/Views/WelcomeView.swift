@@ -1,3 +1,4 @@
+import EspressoCore
 import SwiftUI
 
 /// First-run screen, in the style of Spruce's hero screens.
@@ -46,7 +47,7 @@ struct WelcomeView: View {
                             if on && !system.hasAccessibility { system.requestAccessibility() }
                         }
                     if prefs.simulateKeypress && !system.hasAccessibility {
-                        Text("macOS will ask you to allow Espresso under Privacy & Security › Accessibility.")
+                        Text("macOS will ask you to allow Espresso under Privacy & Security › \(Keypress.permissionName()).")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }

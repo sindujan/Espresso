@@ -17,7 +17,7 @@ Made by **Sindujan De Silva** · **Studio SinX** · [sindujands@gmail.com](mailt
 |---|---|
 | **No sleep** | The Mac stays awake, so VPN connections, downloads and background jobs keep running. |
 | **No screen lock** | The display stays on, and the screen saver and lock screen don't start. |
-| **Stay Available** (optional) | Sends an invisible F15 keypress at a set interval, so Citrix, Remote Desktop and the Teams inside them don't mark you Away. Needs Accessibility access. |
+| **Stay Available** (optional) | Sends an invisible F15 keypress at a set interval, so Citrix, Remote Desktop and the Teams inside them don't mark you Away. Needs Accessibility access (called Device Control and Data Access on macOS 27). |
 | **Timers** | Keep awake indefinitely or for 15 minutes to 12 hours, with a countdown next to the menu bar cup. |
 | **Battery guard** | Turns itself off when a MacBook on battery drops below a level you choose. |
 | **Open at login** | Starts with your Mac, and can turn itself on straight away. |
@@ -57,7 +57,7 @@ cd Espresso
 
 The DMG window layout needs permission to control Finder the first time (**Privacy & Security → Automation**). Without it the DMG still works, with a plain window.
 
-Every ad-hoc build is a new app to macOS, so after rebuilding you have to allow Accessibility access again for Stay Available.
+Every ad-hoc build is a new app to macOS, so after rebuilding you have to allow Accessibility (Device Control and Data Access on macOS 27) again for Stay Available.
 
 ### Signed and notarized builds
 
