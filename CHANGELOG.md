@@ -6,6 +6,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-18
+
 ### Added
 - The developer's contact email in the About panel, Settings, the panel's **⋯** menu (**Contact the Developer**) and the README.
 
@@ -24,5 +26,6 @@ First public release.
 - Privacy policy and install guide.
 - Universal app (Apple silicon and Intel) for macOS 14 and later.
 
-[unreleased]: https://github.com/sindujan/Espresso/compare/v1.0.0...HEAD
+[unreleased]: https://github.com/sindujan/Espresso/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/sindujan/Espresso/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/sindujan/Espresso/releases/tag/v1.0.0
