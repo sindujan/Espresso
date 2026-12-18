@@ -9,6 +9,7 @@ enum AppInfo {
     static let company = "Studio SinX"
     static let copyright = "Copyright © 2026 Studio SinX"
     static let license = "MIT License"
+    static let contactEmail = "sindujands@gmail.com"
 
     static let repository = URL(string: "https://github.com/sindujan/Espresso")!
 
@@ -16,6 +17,7 @@ enum AppInfo {
     static var issues: URL { repository.appendingPathComponent("issues") }
     static var privacyPolicy: URL { repository.appendingPathComponent("blob/main/PRIVACY.md") }
     static var licenseURL: URL { repository.appendingPathComponent("blob/main/LICENSE") }
+    static var contact: URL { URL(string: "mailto:\(contactEmail)?subject=Espresso")! }
 
     /// Marketing version (e.g. 1.0.0) and build number from the app bundle; "dev" when run with `swift run`.
     static var version: String {
@@ -43,6 +45,14 @@ enum AppInfo {
         credits.append(NSAttributedString(string: repository.absoluteString, attributes: [
             .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
             .link: repository,
+        ]))
+        credits.append(NSAttributedString(string: "\nContact: ", attributes: [
+            .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+            .foregroundColor: NSColor.labelColor,
+        ]))
+        credits.append(NSAttributedString(string: contactEmail, attributes: [
+            .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+            .link: contact,
         ]))
         let centered = NSMutableParagraphStyle()
         centered.alignment = .center

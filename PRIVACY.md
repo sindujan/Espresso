@@ -46,4 +46,4 @@ If a future version changes how Espresso handles data, this policy will be updat
 
 ## Contact
 
-Questions about privacy can be raised by opening an issue on the project's GitHub page. Please don't post personal information in a public issue. For anything sensitive, use GitHub's private vulnerability reporting described in [SECURITY.md](SECURITY.md).
+Questions about privacy can be sent to the developer at [sindujands@gmail.com](mailto:sindujands@gmail.com), or raised by opening an issue on the project's GitHub page. Please don't post personal information in a public issue. For anything sensitive, email the developer or use GitHub's private vulnerability reporting described in [SECURITY.md](SECURITY.md).

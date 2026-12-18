@@ -96,6 +96,9 @@ struct SettingsView: View {
                 Section("About") {
                     LabeledContent("Version", value: "\(AppInfo.version) (\(AppInfo.build))")
                     LabeledContent("Developer", value: "\(AppInfo.developer), \(AppInfo.company)")
+                    LabeledContent("Contact") {
+                        Link(AppInfo.contactEmail, destination: AppInfo.contact)
+                    }
                     LabeledContent("License", value: AppInfo.license)
                     HStack {
                         Button("About Espresso") { AppInfo.showAboutPanel() }

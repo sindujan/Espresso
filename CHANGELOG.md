@@ -6,6 +6,9 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Added
+- The developer's contact email in the About panel, Settings, the panel's **⋯** menu (**Contact the Developer**) and the README.
+
 ## [1.0.0] - 2026-12-18
 
 First public release.

@@ -95,6 +95,7 @@ struct PanelView: View {
                 Button("Privacy Policy") { AppInfo.open(AppInfo.privacyPolicy) }
                 Button("Check for New Versions") { AppInfo.open(AppInfo.releases) }
                 Button("Report a Problem") { AppInfo.open(AppInfo.issues) }
+                Button("Contact the Developer") { AppInfo.open(AppInfo.contact) }
                 Divider()
                 Button("Quit Espresso") { NSApp.terminate(nil) }
             } label: {

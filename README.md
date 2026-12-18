@@ -7,7 +7,7 @@
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-blue.svg)
 [![CI](https://github.com/sindujan/Espresso/actions/workflows/ci.yml/badge.svg)](https://github.com/sindujan/Espresso/actions/workflows/ci.yml)
 
-Made by **Sindujan De Silva** · **Studio SinX**
+Made by **Sindujan De Silva** · **Studio SinX** · [sindujands@gmail.com](mailto:sindujands@gmail.com)
 
 ---
 
@@ -108,6 +108,7 @@ Espresso is provided **"as is", without warranty of any kind** (see the [license
 ## License and credits
 
 Copyright © 2026 **Studio SinX**. Developed by **Sindujan De Silva**.
+Contact: [sindujands@gmail.com](mailto:sindujands@gmail.com)
 Espresso is free and open-source software, released under the [MIT License](LICENSE). You may use, copy, modify and share it, as long as the copyright and license notice stay with it.
 
 Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Citrix, Microsoft Teams and Remote Desktop are trademarks of their owners. Espresso is an independent project. It is not affiliated with, sponsored by or endorsed by Apple Inc. or any other software maker.

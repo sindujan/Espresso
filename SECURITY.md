@@ -17,7 +17,7 @@ Only the latest release gets fixes. Please update before reporting.
 
 ## Reporting a vulnerability
 
-**Please don't open a public issue.** Use GitHub's private reporting instead: go to the repository's **Security** tab, then **Report a vulnerability**.
+**Please don't open a public issue.** Use GitHub's private reporting instead: go to the repository's **Security** tab, then **Report a vulnerability**. You can also email the developer at [sindujands@gmail.com](mailto:sindujands@gmail.com).
 
 Include:
 - the Espresso version and macOS version;
