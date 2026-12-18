@@ -84,12 +84,14 @@ Every update is signed by the developer, and Espresso refuses any update that is
 
 ## Uninstalling
 
-**Easiest:** open the Espresso DMG and double-click **Uninstall Espresso**. It quits Espresso and removes the app, its login item and its settings.
+**Easiest:** open the Espresso DMG and double-click **Uninstall Espresso**. It quits Espresso, removes its login item, and moves the app and its settings to the Bin, so you can put them back if you change your mind. It only removes this Espresso: an app from another developer that's also called Espresso is left alone.
+
+Like Espresso itself, the uninstaller isn't notarized yet, so the first time you open it macOS blocks it. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to "Uninstall Espresso", then open it again.
 
 **By hand:**
 1. Quit Espresso: right-click the cup in the menu bar and choose **Quit**.
 2. Drag **Espresso** from Applications to the Trash.
-3. Optionally, remove it from **System Settings → General → Login Items**, and delete its settings file: `~/Library/Preferences/com.studiosinx.Espresso.plist`.
+3. Optionally, remove it from **System Settings → General → Login Items**, and move its settings file to the Bin: `~/Library/Preferences/com.studiosinx.Espresso.plist`.
 
 ## Problems?
 

@@ -90,7 +90,7 @@ tell application "Finder"
     set current view of container window to icon view
     set toolbar visible of container window to false
     set statusbar visible of container window to false
-    set the bounds of container window to {200, 120, 860, 588}
+    set the bounds of container window to {200, 120, 860, 632}   # 480 pt of content plus a 32 pt title bar (macOS 26 and later)
     set opts to the icon view options of container window
     set arrangement of opts to not arranged
     set icon size of opts to 100
@@ -98,7 +98,7 @@ tell application "Finder"
     set background picture of opts to file ".background:background.tiff"
     set position of item "Espresso.app" of container window to {170, 190}
     set position of item "Applications" of container window to {490, 190}
-    set position of item "Uninstall Espresso.app" of container window to {330, 362}
+    set position of item "Uninstall Espresso.app" of container window to {330, 356}
     close
     open
     update without registering applications

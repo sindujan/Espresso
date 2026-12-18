@@ -6,6 +6,16 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-18
+
+### Fixed
+- **Uninstall Espresso** now removes only this Espresso. It checks the app's bundle ID, so an app from another developer that's also called Espresso is left alone. Before, it permanently deleted any app at `/Applications/Espresso.app`.
+- **Uninstall Espresso** moves the app and its settings to the Bin instead of deleting them, so they can be put back. It quits Espresso by its bundle ID, stops if Espresso won't quit, and looks for the app again after quitting it.
+- The installer window is now light, so Finder's dark icon names are easy to read, and tall enough that **Uninstall Espresso** isn't cut off on macOS 26 and later.
+
+### Changed
+- The [installation guide](https://github.com/sindujan/Espresso/blob/main/docs/INSTALL.md) explains that macOS blocks the uninstaller the first time it's opened, and how to allow it.
+
 ## [1.2.1] - 2026-12-18
 
 ### Fixed
@@ -47,7 +57,8 @@ First public release.
 - Privacy policy and install guide.
 - Universal app (Apple silicon and Intel) for macOS 14 and later.
 
-[unreleased]: https://github.com/sindujan/Espresso/compare/v1.2.1...HEAD
+[unreleased]: https://github.com/sindujan/Espresso/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/sindujan/Espresso/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/sindujan/Espresso/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/sindujan/Espresso/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/sindujan/Espresso/compare/v1.0.0...v1.1.0
