@@ -1,3 +1,5 @@
+<p align="center"><img src="Resources/icon_1024.png" width="128" height="128" alt="Espresso app icon: a coffee cup"></p>
+
 # Espresso
 
 **A free, open-source menu bar app that keeps your Mac awake.** While it's on, your Mac won't sleep and the screen won't lock, so VPN connections, downloads and long-running jobs keep going. It works like Caffeine on Windows.
@@ -32,7 +34,7 @@ Espresso works entirely on your Mac. It collects no personal data and has no ana
 
 ## Download and install
 
-1. Download **Espresso-x.y.z.dmg** from the [latest release](https://github.com/sindujan/Espresso/releases/latest).
+1. Download **Espresso-x.y.z.dmg** from the [latest release](https://github.com/sindujan/Espresso/releases/latest). The release page shows the Espresso cup icon at the top, and the installer shows it on its disk and window once opened. Your browser may show the downloaded file with a plain disk icon until you open it, because a file's custom icon doesn't survive a download.
 2. Open it and drag **Espresso** to **Applications**.
 3. Open Espresso. The first time, macOS blocks it because it isn't notarized by Apple yet. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 
@@ -52,6 +54,7 @@ cd Espresso
 ./scripts/build-dmg.sh     # → build/Espresso-<version>.dmg and its .sha256
 ./scripts/install.sh       # build and install into /Applications
 ./scripts/make-appcast.sh  # → build/appcast.xml, the signed update feed (needs the update key)
+./scripts/release-notes.sh > build/notes.md  # → the release page text, with the app icon at the top
 ```
 
 `scripts/toolchain.sh` picks the right SDK for your setup. Only with the Command Line Tools on macOS 27 does it build against the macOS 26.5 SDK, because the macOS 27 SDK's `@State` macro needs full Xcode.

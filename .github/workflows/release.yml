@@ -39,20 +39,8 @@ jobs:
 
       - name: Release notes from CHANGELOG.md
         run: |
-          awk -v v="$VERSION" '
-            $0 ~ "^## \\[" v "\\]" { on = 1; next }
-            on && /^## \[/ { exit }
-            on && /^\[[^]]+\]: / { exit }
-            on { print }
-          ' CHANGELOG.md > changes.md
-          cp changes.md notes.md
-          {
-            echo
-            echo "### Install"
-            echo "Download **Espresso-$VERSION.dmg**, open it and drag Espresso to Applications. Espresso isn't notarized yet, so the first time you open it macOS will block it. See [Installing Espresso](https://github.com/${GITHUB_REPOSITORY}/blob/main/docs/INSTALL.md) for the one-time steps."
-            echo
-            echo "SHA-256: \`$(cut -d' ' -f1 build/Espresso-$VERSION.dmg.sha256)\`"
-          } >> notes.md
+          REPO="$GITHUB_REPOSITORY" ./scripts/release-notes.sh "$VERSION" > notes.md
+          cp build/changes.md changes.md
           cat notes.md
 
       - name: Update feed for the built-in updater
