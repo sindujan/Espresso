@@ -6,6 +6,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-18
+
 ### Added
 - **Automatic updates** with [Sparkle](https://sparkle-project.org): **Check for Updates…** in the panel's **⋯** menu (it replaces **Check for New Versions**), and an **Updates** section in Settings to check daily and install updates automatically. Every update is signed, and Espresso refuses any update that isn't.
 
@@ -37,6 +39,7 @@ First public release.
 - Privacy policy and install guide.
 - Universal app (Apple silicon and Intel) for macOS 14 and later.
 
-[unreleased]: https://github.com/sindujan/Espresso/compare/v1.1.0...HEAD
+[unreleased]: https://github.com/sindujan/Espresso/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/sindujan/Espresso/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/sindujan/Espresso/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/sindujan/Espresso/releases/tag/v1.0.0
