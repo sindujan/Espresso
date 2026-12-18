@@ -1,0 +1,14 @@
+name: Feature request
+description: Suggest an idea for Espresso
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like Espresso to do, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you've tried or seen elsewhere?

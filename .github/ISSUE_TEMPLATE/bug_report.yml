@@ -1,0 +1,49 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **If Espresso sent a keystroke it shouldn't have, or kept your Mac awake or unlocked after you turned it off, please use private security reporting instead** (Security tab → Report a vulnerability).
+  - type: input
+    id: version
+    attributes:
+      label: Espresso version
+      description: Right-click the menu bar cup → ⋯ → About Espresso
+      placeholder: 1.0.0 (1)
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: macOS 15.2, Apple silicon
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Keeping the Mac awake, Screen lock / screen saver, Stay Available (Citrix / Teams), Timers, Battery guard, Menu bar cup or panel, Settings, Open at login, Installing / opening the app, Uninstall Espresso, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Turn Espresso on …
+        2. Wait …
+  - type: textarea
+    id: assertions
+    attributes:
+      label: Power assertions (if it's about sleep or locking)
+      description: While Espresso is on, run `pmset -g assertions | grep Espresso` in Terminal and paste the output.
+      render: text
