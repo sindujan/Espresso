@@ -46,6 +46,18 @@ mkdir -p "$APP/Contents/Frameworks"
 ditto "$SPARKLE" "$APP/Contents/Frameworks/Sparkle.framework"
 cp .build/artifacts/sparkle/Sparkle/LICENSE "$APP/Contents/Resources/Sparkle-LICENSE.txt"   # MIT: its notice ships with it
 
+# SwiftPM adds the toolchain's own library folder (for example …/CommandLineTools/usr/lib/swift-6.2/macosx) to the
+# app's library search path, ahead of Contents/Frameworks. Espresso has no library validation (it's ad-hoc signed,
+# without the hardened runtime), so a Sparkle.framework put in that folder would be loaded instead of the bundled one.
+# Keep only /usr/lib/swift and paths inside the app (@executable_path, @loader_path), and fail if anything else is left.
+EXE="$APP/Contents/MacOS/Espresso"
+rpaths() { otool -arch all -l "$EXE" | awk '/cmd LC_RPATH/ { getline; getline; print $2 }' | sort -u; }
+rpaths | while read -r p; do
+  [[ "$p" == @* || "$p" == /usr/lib/swift ]] || install_name_tool -delete_rpath "$p" "$EXE" 2>/dev/null
+done
+LEFT=$(rpaths | grep -vE '^(@|/usr/lib/swift$)' || true)
+[[ -z "$LEFT" ]] || { echo "✗ Library search path outside the app: $LEFT"; exit 1; }
+
 # The version lives in one place: the VERSION file (Semantic Versioning, e.g. 1.2.0 or 1.3.0-beta.1).
 # macOS allows only digits and dots in CFBundleShortVersionString, so a pre-release suffix is dropped there.
 VERSION=$(tr -d '[:space:]' < VERSION)

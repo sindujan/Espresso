@@ -19,6 +19,7 @@ final class Updates: NSObject, ObservableObject {
     /// Starts Sparkle's scheduled checks. Only in a real app bundle: `swift run` has no Info.plist feed.
     func start() {
         guard Bundle.main.bundleURL.pathExtension == "app" else { return }
+        forgetWebState()
         controller.startUpdater()
         // Keep Settings in step when Sparkle changes these itself (for example after its first-run question).
         observations = [
@@ -27,6 +28,18 @@ final class Updates: NSObject, ObservableObject {
             updater.observe(\.lastUpdateCheckDate) { [weak self] _, _ in self?.changed() },
             updater.observe(\.canCheckForUpdates) { [weak self] _, _ in self?.changed() },
         ]
+    }
+
+    /// Sparkle downloads with the app's shared URL session settings. GitHub sets cookies on those downloads,
+    /// including a year-long tracking cookie (`_octo`), which would otherwise be saved and sent back on every check.
+    /// Espresso needs no cookies or cached responses, so it accepts none, deletes any saved by version 1.2.0,
+    /// and keeps no cache. Done before the updater starts, so no check runs with the old settings.
+    private func forgetWebState() {
+        let cookies = HTTPCookieStorage.shared
+        cookies.cookieAcceptPolicy = .never
+        cookies.removeCookies(since: .distantPast)
+        URLCache.shared.removeAllCachedResponses()
+        URLCache.shared = URLCache(memoryCapacity: 0, diskCapacity: 0)
     }
 
     func checkForUpdates() {

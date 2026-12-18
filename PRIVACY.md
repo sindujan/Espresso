@@ -31,7 +31,7 @@ Espresso connects to the internet only to check for updates, using Sparkle, a wi
 
 - **When:** once a day if **Check for updates automatically** is on, and whenever you choose **Check for Updates…**. Espresso asks before it starts checking automatically, and you can switch it off in **Settings → Updates**.
 - **What:** it downloads the update feed (`appcast.xml`) from the project's GitHub Releases page and, if there's a new version, the update itself. Every update must carry the developer's digital signature, or Espresso refuses to install it.
-- **What's sent:** only what any web download sends: your Mac's IP address and a standard header naming the app, its version and the updater's version. Espresso doesn't send an identifier, settings or anything about how you use it, and doesn't send system profile data.
+- **What's sent:** only what any web download sends: your Mac's IP address and a standard header naming the app, its version and the updater's version. Espresso doesn't send an identifier, settings or anything about how you use it, and doesn't send system profile data. From version 1.2.1 it also accepts no cookies, so it doesn't save or send back the cookies GitHub sets, and it keeps no copy of what it downloads beyond the update itself. Version 1.2.0 saved GitHub's cookies and sent them with later checks. Version 1.2.1 deletes them when it starts.
 
 Links in the panel's menu, Settings and the About panel (to the GitHub project page, releases, issues and this policy) open in your web browser only when you click them. What happens on GitHub, including the update downloads, is covered by [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 

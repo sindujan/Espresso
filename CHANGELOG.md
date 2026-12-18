@@ -6,6 +6,14 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-18
+
+### Fixed
+- The update check no longer saves or sends cookies. Version 1.2.0 saved the cookies GitHub sets, including a year-long tracking cookie, and sent them back with every later check. Espresso now accepts no cookies, deletes any that 1.2.0 saved, and keeps no download cache. The [privacy policy](https://github.com/sindujan/Espresso/blob/main/PRIVACY.md) says so.
+
+### Security
+- Espresso now loads its updater only from inside the app. Builds made with Apple's developer tools also looked for it in the tools' own folder on the Mac first, where a planted copy would have been loaded instead.
+
 ## [1.2.0] - 2026-12-18
 
 ### Added
@@ -39,7 +47,8 @@ First public release.
 - Privacy policy and install guide.
 - Universal app (Apple silicon and Intel) for macOS 14 and later.
 
-[unreleased]: https://github.com/sindujan/Espresso/compare/v1.2.0...HEAD
+[unreleased]: https://github.com/sindujan/Espresso/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/sindujan/Espresso/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/sindujan/Espresso/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/sindujan/Espresso/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/sindujan/Espresso/releases/tag/v1.0.0
