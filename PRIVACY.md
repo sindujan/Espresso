@@ -1,12 +1,12 @@
 # Espresso Privacy Policy
 
 **Effective date:** 18 December 2026
-**Applies to:** Espresso for macOS, version 1.0.0 and later
+**Applies to:** Espresso for macOS, version 1.0.0 and later (update checks from version 1.2.0)
 **Published by:** Studio SinX (developer: Sindujan De Silva)
 
 ## The short version
 
-Espresso runs entirely on your Mac. It does not collect, store, sell or send any personal data, to Studio SinX or to anyone else. It has no accounts, no analytics, no advertising, no crash reporting and no network code. It never reads what you type.
+Espresso runs entirely on your Mac. It does not collect, store, sell or send any personal data, to Studio SinX or to anyone else. It has no accounts, no analytics, no advertising and no crash reporting. It never reads what you type. Its only connection to the internet is checking GitHub for updates, which you can switch off.
 
 ## What Espresso does on your Mac
 
@@ -15,7 +15,7 @@ Espresso runs entirely on your Mac. It does not collect, store, sell or send any
 
 ## What Espresso saves on your Mac
 
-Espresso keeps only its settings, such as your default timer and battery guard level, in:
+Espresso keeps only its settings, such as your default timer, battery guard level and update choices (including when it last checked for updates), in:
 
 `~/Library/Preferences/com.studiosinx.Espresso.plist`
 
@@ -27,7 +27,13 @@ It contains no personal data. You can delete it at any time; Espresso then start
 
 ## Network
 
-Espresso makes no network connections. Links in the panel's menu, Settings and the About panel (to the GitHub project page, releases, issues and this policy) open in your web browser only when you click them. What happens on GitHub is covered by [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+Espresso connects to the internet only to check for updates, using Sparkle, a widely used open-source updater:
+
+- **When:** once a day if **Check for updates automatically** is on, and whenever you choose **Check for Updates…**. Espresso asks before it starts checking automatically, and you can switch it off in **Settings → Updates**.
+- **What:** it downloads the update feed (`appcast.xml`) from the project's GitHub Releases page and, if there's a new version, the update itself. Every update must carry the developer's digital signature, or Espresso refuses to install it.
+- **What's sent:** only what any web download sends: your Mac's IP address and a standard header naming the app, its version and the updater's version. Espresso doesn't send an identifier, settings or anything about how you use it, and doesn't send system profile data.
+
+Links in the panel's menu, Settings and the About panel (to the GitHub project page, releases, issues and this policy) open in your web browser only when you click them. What happens on GitHub, including the update downloads, is covered by [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Children
 

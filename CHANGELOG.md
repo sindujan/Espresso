@@ -6,6 +6,12 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Added
+- **Automatic updates** with [Sparkle](https://sparkle-project.org): **Check for Updates…** in the panel's **⋯** menu (it replaces **Check for New Versions**), and an **Updates** section in Settings to check daily and install updates automatically. Every update is signed, and Espresso refuses any update that isn't.
+
+### Changed
+- Espresso now connects to GitHub to check for updates. The [privacy policy](PRIVACY.md) explains when and what it sends.
+
 ## [1.1.0] - 2026-12-18
 
 ### Added

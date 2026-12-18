@@ -4,6 +4,7 @@ import SwiftUI
 struct SettingsView: View {
     @ObservedObject private var prefs = Preferences.shared
     @ObservedObject private var system = SystemState.shared
+    @ObservedObject private var updates = Updates.shared
 
     var body: some View {
         VStack(spacing: 0) {
@@ -58,6 +59,25 @@ struct SettingsView: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
 
+                Section {
+                    Toggle("Check for updates automatically", isOn: Binding(
+                        get: { updates.automaticallyChecks }, set: { updates.automaticallyChecks = $0 }))
+                    Toggle("Download and install updates automatically", isOn: Binding(
+                        get: { updates.automaticallyDownloads }, set: { updates.automaticallyDownloads = $0 }))
+                        .disabled(!updates.automaticallyChecks)
+                    HStack {
+                        Text(lastCheckText).foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Check Now") { updates.checkForUpdates() }
+                            .disabled(!updates.canCheckForUpdates)
+                    }
+                } header: {
+                    Text("Updates")
+                } footer: {
+                    Text("Espresso checks GitHub once a day for a new version. Updates are signed, and Espresso installs only ones signed by its developer. Automatic updates install when Espresso quits or restarts.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+
                 Section("About") {
                     LabeledContent("Version", value: "\(AppInfo.version) (\(AppInfo.build))")
                     LabeledContent("Developer", value: "\(AppInfo.developer), \(AppInfo.company)")
@@ -79,5 +99,12 @@ struct SettingsView: View {
         .background(EspressoBackground())
         .tint(Palette.accent)
         .onAppear { system.refreshLoginItem() }
+    }
+
+    private var lastCheckText: String {
+        guard let date = updates.lastCheck else { return "Not checked yet" }
+        let f = RelativeDateTimeFormatter()
+        f.unitsStyle = .full
+        return "Last checked \(f.localizedString(for: date, relativeTo: Date()))"
     }
 }

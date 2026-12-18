@@ -25,7 +25,7 @@ body:
     id: area
     attributes:
       label: Area
-      options: [Keeping the Mac awake, Screen lock / screen saver, Timers, Battery guard, Menu bar cup or panel, Settings, Open at login, Installing / opening the app, Uninstall Espresso, Other]
+      options: [Keeping the Mac awake, Screen lock / screen saver, Timers, Battery guard, Menu bar cup or panel, Settings, Open at login, Updates, Installing / opening the app, Uninstall Espresso, Other]
     validations:
       required: true
   - type: textarea

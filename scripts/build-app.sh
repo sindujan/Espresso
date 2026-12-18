@@ -39,6 +39,13 @@ cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp build/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cp LICENSE "$APP/Contents/Resources/LICENSE.txt"
 
+# Sparkle (automatic updates). SwiftPM downloads it and checks it against the checksum in Sparkle's Package.swift.
+SPARKLE=.build/artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework
+[[ -d "$SPARKLE" ]] || { echo "✗ Sparkle.framework not found at $SPARKLE"; exit 1; }
+mkdir -p "$APP/Contents/Frameworks"
+ditto "$SPARKLE" "$APP/Contents/Frameworks/Sparkle.framework"
+cp .build/artifacts/sparkle/Sparkle/LICENSE "$APP/Contents/Resources/Sparkle-LICENSE.txt"   # MIT: its notice ships with it
+
 # The version lives in one place: the VERSION file (Semantic Versioning, e.g. 1.2.0 or 1.3.0-beta.1).
 # macOS allows only digits and dots in CFBundleShortVersionString, so a pre-release suffix is dropped there.
 VERSION=$(tr -d '[:space:]' < VERSION)
@@ -50,9 +57,18 @@ echo "→ Version $VERSION (build $BUILD_NUMBER)"
 SIGN_IDENTITY=${SIGN_IDENTITY:--}
 if [[ "$SIGN_IDENTITY" == "-" ]]; then
   echo "→ Signing (ad-hoc)"
-  codesign --force --sign - "$APP" 2>/dev/null
+  SIGN_FLAGS=(--force --sign -)
 else
   echo "→ Signing with $SIGN_IDENTITY (hardened runtime)"
-  codesign --force --options runtime --timestamp --sign "$SIGN_IDENTITY" "$APP"
+  SIGN_FLAGS=(--force --options runtime --timestamp --sign "$SIGN_IDENTITY")
 fi
+# Inside out, as Sparkle's documentation describes: its helpers, the framework, then the app.
+B="$APP/Contents/Frameworks/Sparkle.framework/Versions/B"
+codesign $SIGN_FLAGS "$B/XPCServices/Installer.xpc" 2>/dev/null
+codesign $SIGN_FLAGS --preserve-metadata=entitlements "$B/XPCServices/Downloader.xpc" 2>/dev/null
+codesign $SIGN_FLAGS "$B/Autoupdate" 2>/dev/null
+codesign $SIGN_FLAGS "$B/Updater.app" 2>/dev/null
+codesign $SIGN_FLAGS "$APP/Contents/Frameworks/Sparkle.framework" 2>/dev/null
+codesign $SIGN_FLAGS "$APP" 2>/dev/null
+codesign --verify --deep --strict "$APP" || { echo "✗ Signature check failed"; exit 1; }
 echo "✓ $APP"

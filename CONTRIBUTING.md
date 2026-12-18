@@ -5,7 +5,7 @@ Thanks for helping. Espresso is a free, open-source keep-awake app for the Mac, 
 ## Ground rules
 
 - **Nothing is left behind.** Turning Espresso off or quitting must release every power assertion. `PowerAssertionTests` checks this against macOS itself.
-- **Privacy.** No network code, analytics, telemetry or tracking. See [PRIVACY.md](PRIVACY.md).
+- **Privacy.** No analytics, telemetry or tracking. The only network use is Sparkle's update check; don't add any other, and don't turn on Sparkle's system profiling. See [PRIVACY.md](PRIVACY.md).
 - Be kind. This project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Reporting a bug or asking for a feature
@@ -50,4 +50,15 @@ Espresso uses [Semantic Versioning](https://semver.org): `MAJOR.MINOR.PATCH`.
    git tag -a v1.1.0 -m "Espresso 1.1.0"
    git push origin main v1.1.0
    ```
-4. The **Release** workflow builds the DMG, checks that the tag matches `VERSION`, and publishes a GitHub Release with the DMG and its SHA-256 checksum.
+4. The **Release** workflow builds the DMG, checks that the tag matches `VERSION`, and publishes a GitHub Release with the DMG, its SHA-256 checksum, `Espresso-<version>.zip` and `appcast.xml`. The last two are what the built-in updater downloads. Installed copies of Espresso find the new version within a day.
+
+### The update signing key
+
+Updates are signed with an EdDSA key. Its public half is `SUPublicEDKey` in `Resources/Info.plist`; Espresso installs only updates signed with the matching private key.
+
+- The private key lives in the maintainer's login keychain (account `com.studiosinx.Espresso`), created by Sparkle's `generate_keys`. Back it up, for example by exporting it to a password manager. **If it's lost, installed copies can never be updated again.**
+- The Release workflow reads it from the repository secret `SPARKLE_PRIVATE_KEY`. To set or replace it (Sparkle's tools appear after the first `./scripts/build-app.sh`):
+  ```bash
+  .build/artifacts/sparkle/Sparkle/bin/generate_keys --account com.studiosinx.Espresso -x /dev/stdout | gh secret set SPARKLE_PRIVATE_KEY -R sindujan/Espresso
+  ```
+- Never commit the private key or paste it into an issue or pull request.

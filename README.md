@@ -19,6 +19,7 @@ Made by **Sindujan De Silva** · **Studio SinX** · [sindujands@gmail.com](mailt
 | **No screen lock** | The display stays on, and the screen saver and lock screen don't start. |
 | **Timers** | Keep awake indefinitely or for 15 minutes to 12 hours, with a countdown next to the menu bar cup. |
 | **Battery guard** | Turns itself off when a MacBook on battery drops below a level you choose. |
+| **Automatic updates** | Checks GitHub for new versions once a day, and can install them for you. Every update is signed by the developer and checked before it installs. |
 | **Open at login** | Starts with your Mac, and can turn itself on straight away. |
 
 **Using it:** click the cup in the menu bar to turn Espresso on or off. A steaming cup means it's on. Right-click (or Option-click) it for the panel with timers, Settings, About and Quit.
@@ -27,7 +28,7 @@ Made by **Sindujan De Silva** · **Studio SinX** · [sindujands@gmail.com](mailt
 
 ## Privacy
 
-Espresso works entirely on your Mac. It collects no personal data, has no analytics or tracking, and makes no network connections. It needs no special permissions and never reads what you type. Read the full [Privacy Policy](PRIVACY.md).
+Espresso works entirely on your Mac. It collects no personal data and has no analytics or tracking. Its only network connection is a daily check on GitHub for updates, which you can switch off. It needs no special permissions and never reads what you type. Read the full [Privacy Policy](PRIVACY.md).
 
 ## Download and install
 
@@ -50,6 +51,7 @@ cd Espresso
 ./scripts/build-app.sh     # → build/Espresso.app (universal, ad-hoc signed)
 ./scripts/build-dmg.sh     # → build/Espresso-<version>.dmg and its .sha256
 ./scripts/install.sh       # build and install into /Applications
+./scripts/make-appcast.sh  # → build/appcast.xml, the signed update feed (needs the update key)
 ```
 
 `scripts/toolchain.sh` picks the right SDK for your setup. Only with the Command Line Tools on macOS 27 does it build against the macOS 26.5 SDK, because the macOS 27 SDK's `@State` macro needs full Xcode.
@@ -89,7 +91,7 @@ Espresso follows [Semantic Versioning](https://semver.org): **MAJOR.MINOR.PATCH*
 - **Minor** (1.1.0): new features.
 - **Major** (2.0.0): changes that drop support for something, such as an older macOS.
 
-What changed in each version is in the [changelog](CHANGELOG.md). Every release on the [Releases page](https://github.com/sindujan/Espresso/releases) has a DMG and its SHA-256 checksum. To check for a new version, open the panel's **⋯** menu and choose **Check for New Versions**.
+What changed in each version is in the [changelog](CHANGELOG.md). Every release on the [Releases page](https://github.com/sindujan/Espresso/releases) has a DMG and its SHA-256 checksum. From version 1.2.0, Espresso updates itself: it checks once a day, or choose **Check for Updates…** in the panel's **⋯** menu.
 
 Maintainers: the release steps are in [CONTRIBUTING.md](CONTRIBUTING.md#releases-maintainer).
 
@@ -105,6 +107,7 @@ Espresso is provided **"as is", without warranty of any kind** (see the [license
 
 Copyright © 2026 **Studio SinX**. Developed by **Sindujan De Silva**.
 Contact: [sindujands@gmail.com](mailto:sindujands@gmail.com)
-Espresso is free and open-source software, released under the [MIT License](LICENSE). You may use, copy, modify and share it, as long as the copyright and license notice stay with it.
+Espresso is free and open-source software, released under the [MIT License](LICENSE).
+Automatic updates use [Sparkle](https://sparkle-project.org), also under the MIT License; its license ships inside the app as `Sparkle-LICENSE.txt`. You may use, copy, modify and share it, as long as the copyright and license notice stay with it.
 
 Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Espresso is an independent project. It is not affiliated with, sponsored by or endorsed by Apple Inc. or any other software maker.

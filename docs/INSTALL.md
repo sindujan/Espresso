@@ -72,10 +72,15 @@ Espresso doesn't need any special permissions.
 
 ## Updating
 
-1. Download the new DMG from the [Releases page](https://github.com/sindujan/Espresso/releases). In Espresso, the panel's **⋯** menu → **Check for New Versions** takes you there.
-2. Drag it to Applications and choose **Replace**. Your settings are kept.
+From version 1.2.0, Espresso updates itself.
 
-Until Espresso is notarized, macOS may ask you to allow it again after an update.
+- The second time you open Espresso, it asks whether to check for updates automatically. If you agree, it checks once a day.
+- To check now, right-click the cup, open the **⋯** menu and choose **Check for Updates…**. If there's a new version, click **Install Update**. Espresso restarts with the new version.
+- In **Settings → Updates** you can switch automatic checks off, or let Espresso download and install updates by itself. Those install the next time Espresso quits or restarts.
+
+Every update is signed by the developer, and Espresso refuses any update that isn't. Your settings are kept.
+
+**Updating from 1.0.0 or 1.1.0:** these versions can't update themselves. Download the new DMG from the [Releases page](https://github.com/sindujan/Espresso/releases), drag Espresso to Applications and choose **Replace**. Until Espresso is notarized, macOS may ask you to allow it again after that update.
 
 ## Uninstalling
 

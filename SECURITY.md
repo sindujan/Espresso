@@ -1,6 +1,7 @@
 # Security Policy
 
-Espresso keeps your screen from locking, so security bugs matter. A security bug is one that could make the app:
+Espresso keeps your screen from locking, so security bugs matter. It also installs its own updates. A security bug is one that could make the app:
+- install an update that wasn't signed by the developer;
 - read, log or record keyboard input;
 - keep the Mac awake or unlocked after you turn Espresso off or quit it;
 - send any data off your Mac.

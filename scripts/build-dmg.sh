@@ -1,6 +1,7 @@
 #!/bin/zsh
 # Builds build/Espresso-<version>.dmg (drag-to-Applications window, Uninstall Espresso, volume icon,
-# file icon) and build/Espresso-<version>.dmg.sha256 for the release page.
+# file icon) and build/Espresso-<version>.dmg.sha256 for the release page, plus build/Espresso-<version>.zip,
+# the app alone, which the built-in updater downloads (see scripts/make-appcast.sh).
 #
 # Environment:
 #   SKIP_APP_BUILD=1        reuse build/Espresso.app
@@ -43,7 +44,7 @@ STAGE=$WORK/stage
 SETFILE=$(xcrun -f SetFile 2>/dev/null || echo /Library/Developer/CommandLineTools/usr/bin/SetFile)
 
 echo "→ Staging"
-rm -rf "$WORK" "$DMG" "$DMG.sha256"
+rm -rf "$WORK" "$DMG" "$DMG.sha256" "build/Espresso-$VERSION.zip"
 mkdir -p "$STAGE/.background"
 cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"
@@ -146,6 +147,9 @@ osascript -l JavaScript -e "
   const img = \$.NSImage.alloc.initWithContentsOfFile('$PWD/build/AppIcon.icns');
   \$.NSWorkspace.sharedWorkspace.setIconForFileOptions(img, '$PWD/$DMG', 0);
 " >/dev/null 2>&1 || true
+
+echo "→ Zipping the app for the updater"
+ditto -c -k --sequesterRsrc --keepParent "$APP" "build/Espresso-$VERSION.zip"
 
 echo "→ Checksum"
 (cd build && shasum -a 256 "$(basename "$DMG")" > "$(basename "$DMG").sha256" && cat "$(basename "$DMG").sha256")

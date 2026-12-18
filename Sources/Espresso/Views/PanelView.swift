@@ -61,7 +61,7 @@ struct PanelView: View {
                 Divider()
                 Button("Espresso on GitHub") { AppInfo.open(AppInfo.repository) }
                 Button("Privacy Policy") { AppInfo.open(AppInfo.privacyPolicy) }
-                Button("Check for New Versions") { AppInfo.open(AppInfo.releases) }
+                Button("Check for Updates…") { close(); Updates.shared.checkForUpdates() }
                 Button("Report a Problem") { AppInfo.open(AppInfo.issues) }
                 Button("Contact the Developer") { AppInfo.open(AppInfo.contact) }
                 Divider()

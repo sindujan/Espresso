@@ -44,7 +44,8 @@ jobs:
             on && /^## \[/ { exit }
             on && /^\[[^]]+\]: / { exit }
             on { print }
-          ' CHANGELOG.md > notes.md
+          ' CHANGELOG.md > changes.md
+          cp changes.md notes.md
           {
             echo
             echo "### Install"
@@ -54,6 +55,16 @@ jobs:
           } >> notes.md
           cat notes.md
 
+      - name: Update feed for the built-in updater
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          if [[ -z "$SPARKLE_PRIVATE_KEY" ]]; then
+            echo "::error::The SPARKLE_PRIVATE_KEY secret is missing, so this release can't be offered as an update. See CONTRIBUTING.md."
+            exit 1
+          fi
+          NOTES=changes.md ./scripts/make-appcast.sh
+
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -62,5 +73,6 @@ jobs:
           [[ "$VERSION" == *-* ]] && FLAGS=(--prerelease --latest=false)
           gh release create "$GITHUB_REF_NAME" \
             "build/Espresso-$VERSION.dmg" "build/Espresso-$VERSION.dmg.sha256" \
+            "build/Espresso-$VERSION.zip" build/appcast.xml \
             --verify-tag --draft --title "Espresso $VERSION" --notes-file notes.md "${FLAGS[@]}"
           gh release edit "$GITHUB_REF_NAME" --draft=false
